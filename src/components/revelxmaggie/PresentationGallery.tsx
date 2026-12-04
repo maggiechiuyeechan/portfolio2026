@@ -86,7 +86,7 @@ export default function PresentationGallery({ items, alignment = "center", activ
           {items.map((galleryItem, index) => (
             <figure
               className={`axm-gallery-item${index === active ? " axm-gallery-item--active" : ""}${galleryItem.media === "headspace" ? " axm-gallery-item--headspace" : ""}${galleryItem.media === "uber-dashboard" ? " axm-gallery-item--uber-dashboard" : ""}${galleryItem.media === "uber-epalette" ? " axm-gallery-item--uber-epalette" : ""}${galleryItem.elevation === false ? " axm-gallery-item--flat" : ""}${galleryItem.borderElevation === false ? " axm-gallery-item--no-border-elevation" : ""}`}
-              style={galleryItem.aspectRatio ? { aspectRatio: galleryItem.aspectRatio } : undefined}
+              style={galleryItem.aspectRatio && (!galleryItem.media || galleryItem.media === "video") ? { aspectRatio: galleryItem.aspectRatio } : undefined}
               key={galleryItem.src}
               ref={(node) => { itemRefs.current[index] = node; }}
               aria-hidden={index !== active}

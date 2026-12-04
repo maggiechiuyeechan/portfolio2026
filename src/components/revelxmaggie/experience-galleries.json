@@ -86,8 +86,7 @@
       "label": "Dashboards for mission specialists and triage engineers",
       "figmaNode": "I269:148561;172:34700;269:77599",
       "media": "uber-dashboard",
-      "elevation": false,
-      "aspectRatio": "1929 / 705"
+      "elevation": false
     },
     {
       "src": "/anthropicxmaggie/gallery/269-77868.png",
