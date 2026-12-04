@@ -39,6 +39,7 @@ const experienceCopy: Record<string, ExperienceCopy> = {
 
 import { slides, type Slide } from "./slides";
 import savedPresenterNotes from "../../../presentation-notes/revel.json";
+import videoPosters from "./video-posters.json";
 
 
 const responsibilityCards = [
@@ -356,36 +357,26 @@ export default function AnthropicXMaggiePresentation() {
   const { slide, galleryIndex } = navigationSteps[index];
   const go = useCallback((direction: number) => setIndex((value) => (value + direction + navigationSteps.length) % navigationSteps.length), []);
 
+  // Warm only the next two steps; unrelated prototypes must not compete for bandwidth.
   useEffect(() => {
-    const prototypeBase = "/anthropicxmaggie/prototypes/sharing-artifacts-user-testing/";
-    const resources = [
-      { href: `${prototypeBase}poster.png`, rel: "preload", as: "image" },
-      { href: `${prototypeBase}index.html`, rel: "prefetch", as: "document" },
-      { href: `${prototypeBase}styles-LFJD6OZF.css`, rel: "prefetch", as: "style" },
-      { href: `${prototypeBase}chunk-SVJC2ZTZ.js`, rel: "modulepreload", as: "script" },
-      { href: `${prototypeBase}chunk-D5ZYZPND.js`, rel: "modulepreload", as: "script" },
-      { href: `${prototypeBase}polyfills-PZSJNBYU.js`, rel: "modulepreload", as: "script" },
-      { href: `${prototypeBase}main-SCJCN423.js`, rel: "modulepreload", as: "script" },
-    ];
-    const links: HTMLLinkElement[] = [];
-    const preload = () => resources.forEach((resource) => {
-        const link = document.createElement("link");
-        link.href = resource.href;
-        link.rel = resource.rel;
-        link.as = resource.as;
-        document.head.appendChild(link);
-        links.push(link);
-      });
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof globalThis.setTimeout> | undefined;
-    if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(preload, { timeout: 1500 });
-    else timeoutId = globalThis.setTimeout(preload, 500);
-    return () => {
-      if (idleId !== undefined) window.cancelIdleCallback(idleId);
-      if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
-      links.forEach((link) => link.remove());
-    };
-  }, []);
+    const videos: HTMLVideoElement[] = [];
+    const images: HTMLImageElement[] = [];
+    for (const step of navigationSteps.slice(index + 1, index + 3)) {
+      const gallery = step.slide.kind === "gallery" ? experienceGalleries[step.slide.name as keyof typeof experienceGalleries] as PresentationGalleryItem[] : null;
+      const item = gallery?.[step.galleryIndex];
+      const video = item?.media === "video" ? item.src : step.slide.videoSrc
+        ?? (step.slide.number === 3 ? "/anthropicxmaggie/video/clickup-demo.mp4"
+          : step.slide.number === 4.2 ? "/anthropicxmaggie/slides/product-scope/core-product.mp4"
+          : step.slide.number === 4.3 ? "/anthropicxmaggie/video/clickup-growth.mp4" : undefined);
+      const image = video ? (videoPosters as Record<string, string>)[video] : item && !item.media ? item.src : step.previewSrc;
+      if (image) { const img = new Image(); img.src = image; void img.decode().catch(() => {}); images.push(img); }
+      if (video && !videos.some(node => node.getAttribute("src") === video)) {
+        const node = document.createElement("video");
+        node.preload = "auto"; node.muted = true; node.src = video; node.load(); videos.push(node);
+      }
+    }
+    return () => { videos.forEach(node => { node.removeAttribute("src"); node.load(); }); };
+  }, [index]);
 
   const onSlideKey = useCallback((event: KeyboardEvent) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;

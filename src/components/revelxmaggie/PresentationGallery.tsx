@@ -109,7 +109,7 @@ export default function PresentationGallery({ items, alignment = "center", activ
                   preload={index === 0 ? "auto" : "metadata"}
                 />
               ) : (
-                <img src={galleryItem.src} alt={galleryItem.label} loading={index === 0 || index === active ? "eager" : "lazy"} onLoad={measureTrack} />
+                <img src={galleryItem.src} alt={galleryItem.label} loading={Math.abs(index - active) <= 1 ? "eager" : "lazy"} decoding="async" onLoad={measureTrack} />
               )}
             </figure>
           ))}
