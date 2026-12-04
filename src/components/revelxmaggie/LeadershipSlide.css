@@ -44,7 +44,8 @@
   padding: var(--spacing-5);
   border-radius: var(--presentation-radius-card);
   background: var(--presentation-color-menu);
-  box-shadow: var(--elevation-border-1);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--elevation-1);
 }
 .axm-leadership-card:nth-child(1) { --card-x: 64; --card-y: 571; --card-width: 513; }
 .axm-leadership-card:nth-child(2) { --card-x: 607; --card-y: 571; --card-width: 514; }

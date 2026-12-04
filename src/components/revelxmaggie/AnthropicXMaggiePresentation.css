@@ -377,7 +377,7 @@
 @media (prefers-reduced-motion: reduce) { .axm-slide, .axm-gallery-image { transition: none; } }
 
 .axm-page-preview { position: absolute; bottom: calc(100% + var(--spacing-1)); width: min(260px, calc(100vw - 24px)); margin-left: calc(min(260px, calc(100vw - 24px)) / -2); padding: var(--spacing-3); box-sizing: border-box; overflow: hidden; border-radius: var(--radius-md); background: var(--color-background-main); box-shadow: var(--elevation-border-2); pointer-events: none; transform-origin: bottom center; letter-spacing: 0; text-transform: none; }
-.axm-page-preview img { display: block; width: 100%; aspect-ratio: 1728 / 1117; object-fit: contain; background: var(--color-background-main); }
+.axm-page-preview img { display: block; border-radius: var(--radius-1); width: 100%; aspect-ratio: 1728 / 1117; object-fit: contain; background: var(--color-background-main); }
 .axm-page-preview > span { display: block; margin-top: var(--spacing-2); }
 
 .axm-overview p.axm-overview-metrics { color: var(--color-typography-content-secondary); max-width: 100%; margin-top: calc(12 / 1728 * 100cqw); font: var(--presentation-font-body-style); font-variation-settings: "wght" 400, "wdth" 100; }
@@ -682,3 +682,6 @@
   aspect-ratio: 2412 / 1428;
   background: transparent;
 }
+
+/* Exported artwork contains dark pixels outside its rounded corners. */
+.axm-gallery-item > img { border-radius: inherit; }
