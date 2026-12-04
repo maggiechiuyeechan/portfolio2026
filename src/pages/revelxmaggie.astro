@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AnthropicXMaggiePresentation from "../components/revelxmaggie/AnthropicXMaggiePresentation";
+import "../components/revelxmaggie/AnthropicXMaggiePresentation.css";
+
+
+export const prerender = true;
+---
+
+<BaseLayout title="Revel × Maggie — Maggie Chan" description="Maggie Chan's Revel × Maggie portfolio presentation" noindex>
+  <AnthropicXMaggiePresentation client:load />
+</BaseLayout>
+
+<style is:global>
+  html:has(.axm-presentation), html:has(.axm-presentation) body { overflow: hidden; }
+</style>
