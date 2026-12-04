@@ -676,3 +676,9 @@
 .axm-notes-content { overflow: hidden; }
 .axm-notes-scroll { height: 6em; line-height: 1.5; overflow-y: auto; }
 .axm-notes-scroll--more { mask-image: linear-gradient(to bottom, black calc(100% - 1.5em), transparent); }
+
+/* Reserve the recording's real proportions before its metadata arrives. */
+.axm-green-panel--clickup-overview .axm-overview-video {
+  aspect-ratio: 2412 / 1428;
+  background: transparent;
+}
