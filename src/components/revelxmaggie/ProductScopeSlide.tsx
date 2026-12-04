@@ -1,3 +1,4 @@
+import PresentationVideo from "./PresentationVideo";
 import "./ProductScopeSlide.css";
 
 const assets = "/anthropicxmaggie/slides/product-scope";
@@ -15,7 +16,7 @@ export default function ProductScopeSlide({ number, title }: { number: number; t
     <div className="axm-product-scope" data-node-id={frame}>
       <h1 data-node-id={heading}>{title}</h1>
       {(isCoreProduct || number === 4.3) && (
-        <video
+        <PresentationVideo
           className={`axm-product-scope-video${isCoreProduct ? "" : " axm-product-scope-video--growth"}`}
           data-node-id={isCoreProduct ? "441:112511" : undefined}
           src={isCoreProduct ? `${assets}/core-product.mp4` : "/anthropicxmaggie/video/clickup-growth.mp4"}

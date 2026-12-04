@@ -1,3 +1,4 @@
+import PresentationVideo from "./PresentationVideo";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import PresentationGallery, { type PresentationGalleryItem } from "./PresentationGallery";
 import experienceGalleries from "./experience-galleries.json";
@@ -104,7 +105,7 @@ function CombinedStudySlide() {
     <div className="axm-combined-study-media axm-combined-study-media--headspace">
       <HeadspaceHeroDemo compactOnMobile={false} />
     </div>
-    <video className="axm-combined-study-media axm-combined-study-media--bloomberg"
+    <PresentationVideo className="axm-combined-study-media axm-combined-study-media--bloomberg"
       src="/anthropicxmaggie/video/bloomberg.mp4" aria-label="Bloomberg machine learning platform prototype"
       autoPlay loop muted playsInline preload="auto" />
     <div className="axm-combined-study-caption">
@@ -237,7 +238,7 @@ function SlideContent({ slide, onSlideKey, galleryIndex, onGallerySelect }: { sl
     return (
       <div className="axm-figma-frame-slide">
         <img className="axm-figma-frame-slide-base" src={slide.imageSrc} alt="ClickUp editor toolbar states and tooltip examples" />
-        <video className="axm-figma-frame-slide-video" src="/anthropicxmaggie/video/doc-concept.mp4" aria-label="ClickUp document concept demonstration" autoPlay loop muted playsInline preload="auto" />
+        <PresentationVideo className="axm-figma-frame-slide-video" src="/anthropicxmaggie/video/doc-concept.mp4" aria-label="ClickUp document concept demonstration" autoPlay loop muted playsInline preload="auto" />
         <img className="axm-figma-frame-slide-bottom" src="/anthropicxmaggie/slides/slide-after-03-bottom.png" alt="" aria-hidden="true" />
         <span className="axm-figma-frame-slide-index-mask" aria-hidden="true" />
       </div>
@@ -247,7 +248,7 @@ function SlideContent({ slide, onSlideKey, galleryIndex, onGallerySelect }: { sl
     return (
       <div className="axm-overview axm-project-overview">
         <div className="axm-green-panel axm-green-panel--slide-27">
-          <video className="axm-overview-video axm-overview-video--slide-27" src={slide.videoSrc} aria-label="Super agents as teammates" autoPlay loop muted playsInline preload="auto" />
+          <PresentationVideo className="axm-overview-video axm-overview-video--slide-27" src={slide.videoSrc} aria-label="Super agents as teammates" autoPlay loop muted playsInline preload="auto" />
         </div>
         <p className="axm-overview-headline"><span>Project 2: Super agents as "specialist" teammates</span></p>
         <p className="axm-overview-metrics axm-overview-tagline">Reconceptualizing Agents 0 to 1. Iterating via feedback and experiments.</p>
@@ -260,7 +261,7 @@ function SlideContent({ slide, onSlideKey, galleryIndex, onGallerySelect }: { sl
   if (slide.number === 112 || slide.number === 111) {
     return <div className="axm-overview axm-playground-overview">
       <div className="axm-green-panel axm-green-panel--slide-05">
-        <video className="axm-overview-video axm-overview-video--slide-05" src={slide.videoSrc}
+        <PresentationVideo className="axm-overview-video axm-overview-video--slide-05" src={slide.videoSrc}
           aria-label={`${slide.name} demo`} autoPlay loop muted playsInline preload="auto" />
       </div>
       <p className="axm-overview-growth-copy">{slide.number === 111
@@ -269,13 +270,13 @@ function SlideContent({ slide, onSlideKey, galleryIndex, onGallerySelect }: { sl
     </div>;
   }
   if (slide.kind === "overview") {
-    return <div className="axm-overview"><div className={`axm-green-panel${slide.videoSrc ? " axm-green-panel--slide-05" : ""}${slide.number === 12 ? " axm-green-panel--slide-12" : ""}${slide.number === 3 ? " axm-green-panel--clickup-overview" : ""}`}>{slide.imageSrc ? <img className="axm-overview-video axm-overview-image" src={slide.imageSrc} alt="ClickUp Multi-Player Artifacts" /> : <video className={`axm-overview-video${slide.videoSrc ? " axm-overview-video--slide-05" : ""}`} src={slide.videoSrc ?? "/anthropicxmaggie/video/clickup-demo.mp4"} width={slide.number === 3 ? 2412 : undefined} height={slide.number === 3 ? 1428 : undefined} aria-label="ClickUp product demo" autoPlay loop muted playsInline preload="auto" onLoadedMetadata={event => { event.currentTarget.playbackRate = slide.videoSrc ? 1.25 : 1; }} />}</div>{slide.videoSrc ? <ClickUpDesignSystemCaption /> : <ClickUpOverviewCaption title={slide.number === 12 ? "Project 1: ClickUp Multi-Player Artifacts" : undefined} projectSubtitle={slide.number === 12} />}</div>;
+    return <div className="axm-overview"><div className={`axm-green-panel${slide.videoSrc ? " axm-green-panel--slide-05" : ""}${slide.number === 12 ? " axm-green-panel--slide-12" : ""}${slide.number === 3 ? " axm-green-panel--clickup-overview" : ""}`}>{slide.imageSrc ? <img className="axm-overview-video axm-overview-image" src={slide.imageSrc} alt="ClickUp Multi-Player Artifacts" /> : <PresentationVideo className={`axm-overview-video${slide.videoSrc ? " axm-overview-video--slide-05" : ""}`} src={slide.videoSrc ?? "/anthropicxmaggie/video/clickup-demo.mp4"} width={slide.number === 3 ? 2412 : undefined} height={slide.number === 3 ? 1428 : undefined} aria-label="ClickUp product demo" autoPlay loop muted playsInline preload="auto" onLoadedMetadata={event => { event.currentTarget.playbackRate = slide.videoSrc ? 1.25 : 1; }} />}</div>{slide.videoSrc ? <ClickUpDesignSystemCaption /> : <ClickUpOverviewCaption title={slide.number === 12 ? "Project 1: ClickUp Multi-Player Artifacts" : undefined} projectSubtitle={slide.number === 12} />}</div>;
   }
   if (slide.kind === "divider") {
     return (
       <div className="axm-overview axm-overview--divider">
         <div className="axm-green-panel">
-          <video
+          <PresentationVideo
             className="axm-divider-video"
             src="/anthropicxmaggie/video/clickup-growth.mp4"
             aria-label="ClickUp growth"

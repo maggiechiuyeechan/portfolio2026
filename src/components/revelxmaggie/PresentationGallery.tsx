@@ -1,3 +1,4 @@
+import PresentationVideo from "./PresentationVideo";
 import PresentationArrow from "./PresentationArrow";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import HeadspaceHeroDemo from "../work/HeadspaceHeroDemo";
@@ -97,7 +98,7 @@ export default function PresentationGallery({ items, alignment = "center", activ
               ) : galleryItem.media === "uber-epalette" ? (
                 <UberEPaletteDemo autoPlay />
               ) : galleryItem.media === "video" ? (
-                <video
+                <PresentationVideo
                   src={galleryItem.src}
                   onLoadedMetadata={measureTrack}
                   aria-label={galleryItem.label}

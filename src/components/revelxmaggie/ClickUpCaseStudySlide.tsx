@@ -1,3 +1,4 @@
+import PresentationVideo from "./PresentationVideo";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import "./ClickUpCaseStudySlide.css";
 
@@ -61,7 +62,7 @@ function Artwork({ node, box, file, alt, crop, rounded = false, elevation, fit, 
     <div className={`axm-case-study-artwork${rounded ? " axm-case-study-artwork--rounded" : ""}`}
       data-node-id={node} style={{ ...position(box), boxShadow: elevation ? `var(--${elevation})` : undefined }}>
       {video ? (
-        <video src={video.src} poster={file ? assetBase + file : undefined} aria-label={alt}
+        <PresentationVideo src={video.src} poster={file ? assetBase + file : undefined} aria-label={alt}
           style={{
             objectFit: video.fit,
             objectPosition: video.topCrop === undefined ? undefined : `center -${video.topCrop}px`,
@@ -215,7 +216,7 @@ export default function ClickUpCaseStudySlide({ number, title }: { number: numbe
         <div className="axm-case-study-navigation-panel" data-node-id="481:8293" style={position([64, 402, 788, 647])}>
           <div className="axm-case-study-navigation-video axm-case-study-navigation-video--pin" data-node-id="481:8289"
             style={position([180.5, 48, 428, 552], 788, 647)}>
-            <video src="/anthropicxmaggie/video/navigation-pin-unpin-clean.mp4" poster={assetBase + "navigation-pin-unpin-poster.png"}
+            <PresentationVideo src="/anthropicxmaggie/video/navigation-pin-unpin-clean.mp4" poster={assetBase + "navigation-pin-unpin-poster.png"}
               aria-label="Pinning and unpinning navigation items" autoPlay muted loop playsInline preload="metadata"
               style={position([0, 0, 970, 1286], 970, 552 / 428 * 970)} />
           </div>
@@ -223,7 +224,7 @@ export default function ClickUpCaseStudySlide({ number, title }: { number: numbe
         <div className="axm-case-study-navigation-panel" data-node-id="481:8297" style={position([876, 402, 788, 647])}>
           <div className="axm-case-study-navigation-video" data-node-id="481:8290"
             style={position([101, 39, 587, 569], 788, 647)}>
-            <video src="/anthropicxmaggie/video/navigation-sections.mp4#t=0.12" poster={assetBase + "navigation-sections-poster.png"}
+            <PresentationVideo src="/anthropicxmaggie/video/navigation-sections.mp4#t=0.12" poster={assetBase + "navigation-sections-poster.png"}
               aria-label="Reordering sidebar sections" autoPlay muted loop playsInline preload="metadata"
               style={position([-140, -65, 1148, 982], 895, 569 / 587 * 895)} />
           </div>

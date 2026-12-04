@@ -1,3 +1,4 @@
+import PresentationVideo from "./PresentationVideo";
 import { useState, type CSSProperties } from "react";
 import slides from "./native-slides.json";
 import PresentationGallery from "./PresentationGallery";
@@ -104,7 +105,7 @@ function renderLayer(n: Layer, parent = stage): React.ReactNode {
         ? `${n.radiusTop/1728*100}cqw ${n.radiusTop/1728*100}cqw 0 0`
         : (n.radius||0)/1728*100+"cqw";
       return <div key={n.id} data-figma-node={n.id} style={{...box(n, parent), overflow:"hidden", borderRadius, boxShadow:mediaShadow(n)}} className="axm-native-video-crop">
-        <video src={n.src} aria-label={n.name || "Presentation video"} autoPlay loop={!n.startTime} muted playsInline preload="metadata"
+        <PresentationVideo src={n.src} aria-label={n.name || "Presentation video"} autoPlay loop={!n.startTime} muted playsInline preload="metadata"
           onPointerEnter={n.controlsOnHover ? (event) => { event.currentTarget.controls = true; } : undefined}
           onPointerLeave={n.controlsOnHover ? (event) => { event.currentTarget.controls = false; } : undefined}
           onLoadedMetadata={(event) => { event.currentTarget.playbackRate = n.playbackRate ?? 1; if (n.startTime) event.currentTarget.currentTime = n.startTime; }}
@@ -114,7 +115,7 @@ function renderLayer(n: Layer, parent = stage): React.ReactNode {
             : { position:"absolute", display:"block", maxWidth:"none", width:100/scaleX+"%", height:100/scaleY+"%", left:-translateX/scaleX*100+"%", top:-translateY/scaleY*100+"%", objectFit:"fill" }} className="axm-native-video" />
       </div>;
     }
-    return <video key={n.id} data-figma-node={n.id} src={n.src} aria-label={n.name || "Presentation video"}
+    return <PresentationVideo key={n.id} data-figma-node={n.id} src={n.src} aria-label={n.name || "Presentation video"}
       autoPlay loop={!n.startTime} muted playsInline preload="metadata"
           onPointerEnter={n.controlsOnHover ? (event) => { event.currentTarget.controls = true; } : undefined}
           onPointerLeave={n.controlsOnHover ? (event) => { event.currentTarget.controls = false; } : undefined}
