@@ -47,7 +47,7 @@ export default function PageNavigator({ pages, index, onSelect }: {
           onFocus={event => preview(i, event.currentTarget)}
           onClick={() => onSelect(i)}>
           <motion.span className="axm-page-tick-mark" aria-hidden="true"
-            animate={{ scaleX: 1 + influence * 2, scaleY: 1 + influence * 2.5, y: -influence * 5 }}
+            animate={{ scaleX: 1 + influence * 2, scaleY: 1 + influence, y: -influence * 2 }}
             transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 28 }} />
         </button>;
       })}

@@ -40,6 +40,7 @@ const experienceCopy: Record<string, ExperienceCopy> = {
 import { slides, type Slide } from "./slides";
 import savedPresenterNotes from "../../../presentation-notes/revel.json";
 import videoPosters from "./video-posters.json";
+import previewVersions from "./preview-versions.json";
 
 
 const responsibilityCards = [
@@ -330,7 +331,7 @@ const navigationSteps = slides.flatMap(slide => {
   return items ? items.map((item, galleryIndex) => ({ slide, galleryIndex, notesId: item.notesId ?? String(galleryIndex), name: `${slide.name} · ${item.label}`, previewSrc: item.media ? slide.previewSrc : item.src }))
     : [{ slide, galleryIndex: 0, notesId: "0", name: slide.name, previewSrc: slide.previewSrc }];
 });
-const navigationPages = navigationSteps.map((step, index) => ({ number: index + 1, name: step.name, previewSrc: step.previewSrc }));
+const navigationPages = navigationSteps.map((step, index) => ({ number: index + 1, name: step.name, previewSrc: `/revelxmaggie/previews/current/slide-${String(index + 1).padStart(2, "0")}.jpg?v=${(previewVersions as Record<string, string>)[String(index + 1)]}` }));
 
 function NotesText({ text }: { text: string }) {
   const ref = useRef<HTMLDivElement>(null);
