@@ -407,7 +407,7 @@ export default function AnthropicXMaggiePresentation() {
   return <div className={`axm-deck-shell${notesOpen ? " axm-deck-shell--notes" : ""}`}>
     <main ref={presentationRef} className="axm-presentation">
       <div className="axm-stage-viewport"><div className="axm-stage">
-        <section key={slide.number} className="axm-slide" aria-label={`Slide ${index + 1}: ${slide.name}`}>
+        <section key={slide.number} className={`axm-slide${slide.kind === "gallery" && galleryIndex !== 0 ? "" : " axm-slide--fade-in"}`} aria-label={`Slide ${index + 1}: ${slide.name}`}>
           <SlideContent slide={slide} onSlideKey={onSlideKey} galleryIndex={galleryIndex} onGallerySelect={next => setIndex(navigationSteps.findIndex(step => step.slide === slide && step.galleryIndex === next))} />
           {slide.credits?.length ? <SlideCredits credits={slide.credits} /> : null}
         </section>

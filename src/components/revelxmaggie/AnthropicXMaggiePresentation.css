@@ -685,3 +685,7 @@
 
 /* Exported artwork contains dark pixels outside its rounded corners. */
 .axm-gallery-item > img { border-radius: inherit; }
+
+.axm-slide--fade-in { animation: axm-slide-fade-in 240ms ease-out both; }
+@keyframes axm-slide-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .axm-slide--fade-in { animation: none; } }
