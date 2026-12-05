@@ -1,3 +1,4 @@
+import { preparedMedia } from "./prepared-media";
 import PresentationVideo from "./PresentationVideo";
 import "./ProductScopeSlide.css";
 
@@ -26,12 +27,12 @@ export default function ProductScopeSlide({ number, title }: { number: number; t
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
         />
       )}
       {number === 4.4 && (
         <div className="axm-product-scope-innovation">
-          <img src={`${assets}/innovation-brain.gif`} alt="ClickUp Brain desktop demo" data-node-id="441:112500" />
+          <img src={preparedMedia(`${assets}/innovation-brain.gif`)} alt="ClickUp Brain desktop demo" data-node-id="441:112500" />
           <img src={`${assets}/innovation-app-icons.avif`} alt="ClickUp Brain icon in the macOS Dock" data-node-id="441:112502" />
         </div>
       )}

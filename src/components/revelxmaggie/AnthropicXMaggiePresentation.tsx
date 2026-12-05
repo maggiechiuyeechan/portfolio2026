@@ -41,6 +41,7 @@ import { slides, type Slide } from "./slides";
 import savedPresenterNotes from "../../../presentation-notes/revel.json";
 import videoPosters from "./video-posters.json";
 import previewVersions from "./preview-versions.json";
+import { prepareMedia, largeProductMedia } from "./prepared-media";
 
 
 const responsibilityCards = [
@@ -358,6 +359,14 @@ export default function AnthropicXMaggiePresentation() {
   const { slide, galleryIndex } = navigationSteps[index];
   const go = useCallback((direction: number) => setIndex((value) => (value + direction + navigationSteps.length) % navigationSteps.length), []);
 
+  useEffect(() => {
+    // Give the opening slide priority, then download the two large originals sequentially.
+    const timer = window.setTimeout(() => { void (async () => {
+      for (const src of largeProductMedia) await prepareMedia(src);
+    })(); }, 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Warm only the next two steps; unrelated prototypes must not compete for bandwidth.
   useEffect(() => {
     const videos: HTMLVideoElement[] = [];
@@ -371,7 +380,8 @@ export default function AnthropicXMaggiePresentation() {
           : step.slide.number === 4.3 ? "/anthropicxmaggie/video/clickup-growth.mp4" : undefined);
       const image = video ? (videoPosters as Record<string, string>)[video] : item && !item.media ? item.src : step.previewSrc;
       if (image) { const img = new Image(); img.src = image; void img.decode().catch(() => {}); images.push(img); }
-      if (video && !videos.some(node => node.getAttribute("src") === video)) {
+      if (video && largeProductMedia.includes(video)) { void prepareMedia(video); }
+      else if (video && !videos.some(node => node.getAttribute("src") === video)) {
         const node = document.createElement("video");
         node.preload = "auto"; node.muted = true; node.src = video; node.load(); videos.push(node);
       }
