@@ -10,7 +10,7 @@ import ProductScopeSlide from "./ProductScopeSlide";
 import ClickUpCaseStudySlide from "./ClickUpCaseStudySlide";
 import TaskTypeFieldsSlide from "./task-type-fields/TaskTypeFieldsSlide";
 import AgentSuggestionsSlide from "./AgentSuggestionsSlide";
-import SlideCredits from "./SlideCredits";
+
 import AgentExplorationCanvas from "./AgentExplorationCanvas";
 import HeadspaceHeroDemo from "../work/HeadspaceHeroDemo";
 import BlueDotHeroDemo from "../work/BlueDotHeroDemo";
@@ -409,7 +409,7 @@ export default function AnthropicXMaggiePresentation() {
       <div className="axm-stage-viewport"><div className="axm-stage">
         <section key={slide.number} className={`axm-slide${slide.kind === "gallery" && galleryIndex !== 0 ? "" : " axm-slide--fade-in"}`} aria-label={`Slide ${index + 1}: ${slide.name}`}>
           <SlideContent slide={slide} onSlideKey={onSlideKey} galleryIndex={galleryIndex} onGallerySelect={next => setIndex(navigationSteps.findIndex(step => step.slide === slide && step.galleryIndex === next))} />
-          {slide.credits?.length ? <SlideCredits credits={slide.credits} /> : null}
+
         </section>
       </div></div>
     </main>
