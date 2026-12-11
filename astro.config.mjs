@@ -10,9 +10,11 @@ import islandPreload from "./island-preload.mjs";
 // opt out with `export const prerender = false` and render on Vercel.
 export default defineConfig({
   site: "https://www.maggiechan.io",
-  redirects: {
-    "/anthropicxmaggie": { destination: "/notionxmaggie", status: 308 },
-  },
+  redirects: process.env.NODE_ENV === "development" ? {
+    "/notionxmaggie": { destination: "/casestudies", status: 308 },
+    "/notionxmaggie/presenter": { destination: "/casestudies/presenter", status: 308 },
+    "/anthropicxmaggie": { destination: "/casestudies", status: 308 },
+  } : {},
   devToolbar: {
     enabled: false,
   },
