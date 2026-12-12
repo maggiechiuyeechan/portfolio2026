@@ -1,5 +1,5 @@
 import PresentationVideo from "./PresentationVideo";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import PresentationGallery, { type PresentationGalleryItem } from "./PresentationGallery";
 import experienceGalleries from "./experience-galleries.json";
 import NativeSlide from "./NativeSlide";
@@ -353,11 +353,38 @@ function NotesText({ text }: { text: string }) {
 export default function AnthropicXMaggiePresentation() {
   const presentationRef = usePresentationScale({ fitAvailableSpace: true });
   const [index, setIndex] = useState(0);
+  
+    const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const go = useCallback((direction: number) => setIndex((value) => (value + direction + navigationSteps.length) % navigationSteps.length), []);
+const onTouchStart = useCallback((event: TouchEvent<HTMLElement>) => {
+    const touch = event.touches[0];
+    const target = event.target as Element | null;
+    if (event.touches.length !== 1 || !touch || target?.closest?.(
+      "button, a, input, textarea, select, [contenteditable], [role='button'], iframe, video, audio, canvas, .axm-gallery-viewport, .axm-exploration-viewport, .axm-agent-suggestions-demo, [data-swipe-ignore]",
+    )) {
+      touchStartRef.current = null;
+      return;
+    }
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }, []);
+
+  const onTouchEnd = useCallback((event: TouchEvent<HTMLElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch) return;
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    const edge = 24;
+    if (start.x < edge || start.x > window.innerWidth - edge) return;
+    if (Math.abs(deltaX) < 52 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+    go(deltaX < 0 ? 1 : -1);
+  }, [go]);
   const [notesOpen, setNotesOpen] = useState(false);
   const notes: Record<string, string> = savedPresenterNotes;
   const notesKey = `${navigationSteps[index].slide.number}:${navigationSteps[index].notesId}`;
   const { slide, galleryIndex } = navigationSteps[index];
-  const go = useCallback((direction: number) => setIndex((value) => (value + direction + navigationSteps.length) % navigationSteps.length), []);
+  
 
   useEffect(() => {
     // Give the opening slide priority, then download the two large originals sequentially.
@@ -405,7 +432,7 @@ export default function AnthropicXMaggiePresentation() {
   }, [onSlideKey]);
 
   return <div className={`axm-deck-shell${notesOpen ? " axm-deck-shell--notes" : ""}`}>
-    <main ref={presentationRef} className="axm-presentation">
+          <main ref={presentationRef} className="axm-presentation" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touchStartRef.current = null; }}>
       <div className="axm-stage-viewport"><div className="axm-stage">
         <section key={slide.number} className={`axm-slide${slide.kind === "gallery" && galleryIndex !== 0 ? "" : " axm-slide--fade-in"}`} aria-label={`Slide ${index + 1}: ${slide.name}`}>
           <SlideContent slide={slide} onSlideKey={onSlideKey} galleryIndex={galleryIndex} onGallerySelect={next => setIndex(navigationSteps.findIndex(step => step.slide === slide && step.galleryIndex === next))} />
