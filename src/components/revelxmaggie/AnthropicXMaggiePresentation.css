@@ -707,3 +707,10 @@
     font-family: "Aguzzo Italic Preview", "Aguzzo VF Trial", Georgia, serif;
   }
 }
+
+
+/* Keep the BlueDot demo and its caption aligned on narrow screens. */
+@media (max-width: 640px) {
+  .axm-bluedot-demo .bluedot-hero-pane.is-report { aspect-ratio: 580.917 / 536; }
+  .axm-bluedot-demo .bluedot-report-panel { height: 536px; }
+}
