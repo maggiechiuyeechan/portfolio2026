@@ -689,3 +689,21 @@
 .axm-slide--fade-in { animation: axm-slide-fade-in 240ms ease-out both; }
 @keyframes axm-slide-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .axm-slide--fade-in { animation: none; } }
+
+
+/* Keep the scaled presentation and its controls inside mobile safe areas. */
+@media (max-width: 640px) {
+  .axm-presentation { --font-season-preview: "Season VF Preview", "SF Pro", sans-serif; }
+  .axm-deck-toolbar {
+    gap: var(--spacing-2);
+    padding-block: var(--spacing-2) calc(var(--spacing-2) + env(safe-area-inset-bottom));
+    padding-inline: max(var(--spacing-2), env(safe-area-inset-left)) max(var(--spacing-2), env(safe-area-inset-right));
+  }
+  .axm-deck-toolbar .axm-controls { flex: 1 1 0; }
+  .axm-deck-toolbar .axm-page-ticks { flex: 1 1 auto; min-width: 0; }
+  .axm-presentation .axm-suggestions-insight-quote,
+  .axm-presentation .axm-task-type-fields .axm-fields-layer-98,
+  .axm-presentation .axm-feedback-quote-track {
+    font-family: "Aguzzo Italic Preview", "Aguzzo VF Trial", Georgia, serif;
+  }
+}
